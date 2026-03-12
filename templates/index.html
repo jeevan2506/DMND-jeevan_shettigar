@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitAI - Smart Habit Improvement System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="showPage('home')">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">HabitAI</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="analyze" onclick="showPage('analyze')">Predict</a></li>
+                <li><a href="#" class="nav-link" data-page="insights" onclick="showPage('insights')">Data Insights</a></li>
+                <li><a href="#" class="nav-link" data-page="about" onclick="showPage('about')">About</a></li>
+            </ul>
+            <button class="nav-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- ========== HOME PAGE ========== -->
+        <section id="home-page" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">AI-Powered Analysis</div>
+                    <h1 class="hero-title">
+                        Transform Your Habits<br>
+                        <span class="gradient-text">Transform Your Life</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Our machine learning model analyzes your daily patterns from 500+ data points 
+                        and provides personalized recommendations to improve your mood and well-being.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" onclick="showPage('analyze')">
+                            <span class="btn-icon">🔮</span>
+                            Start Analysis
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <button class="btn btn-ghost btn-lg" onclick="showPage('about')">
+                            Learn More
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Data Points</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Key Features</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">ML</span>
+                            <span class="stat-label">Powered</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card-wrapper">
+                        <div class="hero-card">
+                            <div class="card-header-mini">
+                                <span class="card-icon-mini">📊</span>
+                                <span>Today's Analysis</span>
+                            </div>
+                            <div class="mini-stats">
+                                <div class="mini-stat">
+                                    <span class="stat-emoji">😴</span>
+                                    <span class="stat-val">7.5h</span>
+                                    <span class="stat-lbl">Sleep</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-emoji">🚶</span>
+                                    <span class="stat-val">10K</span>
+                                    <span class="stat-lbl">Steps</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-emoji">💧</span>
+                                    <span class="stat-val">2.5L</span>
+                                    <span class="stat-lbl">Water</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-emoji">📚</span>
+                                    <span class="stat-val">4h</span>
+                                    <span class="stat-lbl">Study</span>
+                                </div>
+                            </div>
+                            <div class="mood-preview">
+                                <span class="mood-label-mini">Predicted Mood</span>
+                                <div class="mood-display">
+                                    <div class="mood-bar-mini">
+                                        <div class="mood-fill-mini" style="width: 85%"></div>
+                                    </div>
+                                    <span class="mood-val">8.5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-1">🎯 Personalized</div>
+                        <div class="floating-badge badge-2">✨ AI-Driven</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose HabitAI?</h2>
+                    <p class="section-subtitle">Powered by advanced machine learning technology</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">🤖</span>
+                        </div>
+                        <h3>ML-Powered Analysis</h3>
+                        <p>RandomForest model trained on 500+ real habit records to predict mood with high accuracy.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">💡</span>
+                        </div>
+                        <h3>Smart Recommendations</h3>
+                        <p>Model-driven suggestions that analyze YOUR data to find optimal habit improvements.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">☁️</span>
+                        </div>
+                        <h3>Cloud Storage</h3>
+                        <p>Securely stored in MongoDB Atlas. Access your history from anywhere, anytime.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap">
+                            <span class="feature-icon">📈</span>
+                        </div>
+                        <h3>Track Progress</h3>
+                        <p>View prediction history and track how your habits and mood evolve over time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="how-section">
+                <div class="section-header">
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">Three simple steps to better habits</p>
+                </div>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h3>Enter Your Habits</h3>
+                            <p>Input your daily sleep, steps, water intake, and study hours</p>
+                        </div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h3>AI Analysis</h3>
+                            <p>Our ML model processes your data and predicts your mood score</p>
+                        </div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h3>Get Recommendations</h3>
+                            <p>Receive personalized, data-driven suggestions for improvement</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <button class="btn btn-primary btn-xl" onclick="showPage('analyze')">
+                        Start Your Analysis Now
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ANALYZE PAGE ========== -->
+        <section id="analyze-page" class="page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>🔬 Habit Analysis</h1>
+                    <p>Enter your daily habits to get AI-powered mood predictions and personalized recommendations</p>
+                </div>
+
+                <div class="analyze-grid">
+                    <!-- Input Form Card -->
+                    <div class="card input-card">
+                        <div class="card-title">
+                            <span class="title-icon">📝</span>
+                            <h2>Enter Your Habits</h2>
+                        </div>
+                        
+                        <form id="habitForm" class="habit-form">
+                            <div class="form-group">
+                                <label for="sleep_hours">
+                                    <span class="input-icon">😴</span>
+                                    Sleep Hours
+                                </label>
+                                <input type="number" id="sleep_hours" name="sleep_hours" 
+                                       placeholder="e.g., 7.5" step="any" min="0" max="24" required>
+                                <span class="input-hint">Recommended: 7-9 hours per night</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="steps">
+                                    <span class="input-icon">🚶</span>
+                                    Steps Walked
+                                </label>
+                                <input type="number" id="steps" name="steps" 
+                                       placeholder="e.g., 10000" step="any" min="0" required>
+                                <span class="input-hint">Recommended: 8,000-12,000 daily steps</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="water_intake">
+                                    <span class="input-icon">💧</span>
+                                    Water Intake (ml)
+                                </label>
+                                <input type="number" id="water_intake" name="water_intake" 
+                                       placeholder="e.g., 2500" step="any" min="0" required>
+                                <span class="input-hint">Recommended: 2,000-3,000 ml daily</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="study_hours">
+                                    <span class="input-icon">📚</span>
+                                    Study Hours
+                                </label>
+                                <input type="number" id="study_hours" name="study_hours" 
+                                       placeholder="e.g., 4" step="any" min="0" max="24" required>
+                                <span class="input-hint">Recommended: 3-6 hours of focused work</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block" id="analyzeBtn">
+                                <span class="btn-icon">🔮</span>
+                                Analyze My Habits
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Results Card -->
+                    <div class="card result-card">
+                        <div class="card-title">
+                            <span class="title-icon">📊</span>
+                            <h2>Analysis Results</h2>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="state-container hidden">
+                            <div class="loader"></div>
+                            <p>Analyzing your habits with ML model...</p>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyState" class="state-container">
+                            <div class="empty-icon">🎯</div>
+                            <h3>Ready to Analyze</h3>
+                            <p>Enter your daily habits on the left to get personalized mood predictions and AI-driven recommendations.</p>
+                        </div>
+
+                        <!-- Results Content -->
+                        <div id="resultsContent" class="results-wrapper hidden">
+                            <!-- Mood Score Display -->
+                            <div class="mood-result">
+                                <div class="mood-circle-wrap">
+                                    <div class="mood-circle" id="moodCircle">
+                                        <span class="mood-score" id="moodScore">0.0</span>
+                                    </div>
+                                    <span class="mood-label">Mood Score</span>
+                                </div>
+                                <div class="mood-info">
+                                    <span class="mood-emoji" id="moodEmoji">😊</span>
+                                    <span class="mood-text" id="moodText">-</span>
+                                </div>
+                            </div>
+
+                            <!-- Your Input Summary -->
+                            <div class="summary-box">
+                                <h4>📋 Your Input</h4>
+                                <div class="summary-grid">
+                                    <div class="summary-item">
+                                        <span class="sum-icon">😴</span>
+                                        <span class="sum-value" id="sumSleep">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="sum-icon">🚶</span>
+                                        <span class="sum-value" id="sumSteps">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="sum-icon">💧</span>
+                                        <span class="sum-value" id="sumWater">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="sum-icon">📚</span>
+                                        <span class="sum-value" id="sumStudy">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Potential Improvement -->
+                            <div class="potential-box" id="potentialSection">
+                                <div class="potential-header">
+                                    <span class="potential-icon">📈</span>
+                                    <div>
+                                        <h4>Potential Improvement</h4>
+                                        <p>If you follow recommendations:</p>
+                                    </div>
+                                </div>
+                                <div class="potential-score">
+                                    <span class="new-score" id="potentialScore">0.0</span>
+                                    <span class="score-change" id="scoreChange">(+0.0)</span>
+                                </div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div class="recommendations-box">
+                                <h4>💡 AI Recommendations</h4>
+                                <div class="recommendations-list" id="recommendationsList">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Optimal Targets -->
+                            <div class="targets-box">
+                                <h4>🎯 Optimal Daily Targets (from ML)</h4>
+                                <div class="targets-grid">
+                                    <div class="target-item">
+                                        <span class="target-icon">😴</span>
+                                        <span class="target-value" id="optSleep">-</span>
+                                    </div>
+                                    <div class="target-item">
+                                        <span class="target-icon">🚶</span>
+                                        <span class="target-value" id="optSteps">-</span>
+                                    </div>
+                                    <div class="target-item">
+                                        <span class="target-icon">💧</span>
+                                        <span class="target-value" id="optWater">-</span>
+                                    </div>
+                                    <div class="target-item">
+                                        <span class="target-icon">📚</span>
+                                        <span class="target-value" id="optStudy">-</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="result-actions">
+                                <button class="btn btn-success" id="saveBtn" onclick="saveResult()">
+                                    <span class="btn-icon">💾</span>
+                                    Save to Database
+                                </button>
+                                <button class="btn btn-outline" onclick="resetForm()">
+                                    <span class="btn-icon">🔄</span>
+                                    New Analysis
+                                </button>
+                            </div>
+
+                            <div id="saveStatus" class="save-status hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== DATA INSIGHTS PAGE ========== -->
+        <section id="insights-page" class="page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>📊 Data Insights & Analysis</h1>
+                    <p>Visualize patterns from 500+ habit records used to train our ML model</p>
+                </div>
+
+                <div class="insights-wrapper">
+                    <!-- Loading State -->
+                    <div id="insightsLoading" class="state-container">
+                        <div class="loader"></div>
+                        <p>Loading data insights...</p>
+                    </div>
+
+                    <!-- Charts Container -->
+                    <div id="insightsContent" class="insights-content hidden">
+                        
+                        <!-- Summary Stats Row -->
+                        <div class="stats-row">
+                            <div class="insight-stat-card">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="totalRecords">500</span>
+                                    <span class="stat-name">Total Records</span>
+                                </div>
+                            </div>
+                            <div class="insight-stat-card">
+                                <div class="stat-icon">😊</div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="avgMood">5.5</span>
+                                    <span class="stat-name">Average Mood</span>
+                                </div>
+                            </div>
+                            <div class="insight-stat-card">
+                                <div class="stat-icon">😴</div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="avgSleep">7.2h</span>
+                                    <span class="stat-name">Avg Sleep</span>
+                                </div>
+                            </div>
+                            <div class="insight-stat-card">
+                                <div class="stat-icon">🚶</div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="avgSteps">10K</span>
+                                    <span class="stat-name">Avg Steps</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Grid -->
+                        <div class="charts-grid">
+                            <!-- Feature Importance Chart -->
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>🎯 Feature Importance</h3>
+                                    <p>Which habits impact your mood the most?</p>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="featureImportanceChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Mood Distribution Chart -->
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>📊 Mood Score Distribution</h3>
+                                    <p>How mood scores are distributed in our dataset</p>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="moodDistributionChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Sleep vs Mood Chart -->
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>😴 Sleep Hours Analysis</h3>
+                                    <p>Average mood score for different sleep durations</p>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="sleepMoodChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Steps vs Mood Chart -->
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h3>🚶 Steps Analysis</h3>
+                                    <p>How physical activity affects mood</p>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="stepsMoodChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Correlation Heatmap -->
+                            <div class="chart-card chart-wide">
+                                <div class="chart-header">
+                                    <h3>🔗 Habit Correlations</h3>
+                                    <p>How different habits relate to each other and mood</p>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="correlationChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Insights Summary -->
+                        <div class="insights-summary">
+                            <h3>💡 Key Findings from Data</h3>
+                            <div class="findings-grid" id="findingsGrid">
+                                <!-- Findings inserted dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ABOUT PAGE ========== -->
+        <section id="about-page" class="page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>ℹ️ About HabitAI</h1>
+                    <p>Understanding the technology behind your habit analysis</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">🧠</div>
+                        <h3>Machine Learning Model</h3>
+                        <p>We use a <strong>RandomForestRegressor</strong> trained on 500+ real habit records from MongoDB. The model learns complex patterns between daily habits and emotional well-being.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Scikit-learn</span>
+                            <span class="tech-tag">Python</span>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">📊</div>
+                        <h3>Feature Analysis</h3>
+                        <p>The model analyzes 4 key features that significantly impact mood:</p>
+                        <ul class="feature-list">
+                            <li>😴 <strong>Sleep Hours</strong> - Foundation of mental health</li>
+                            <li>🚶 <strong>Physical Activity</strong> - Steps walked daily</li>
+                            <li>💧 <strong>Hydration</strong> - Water intake in ml</li>
+                            <li>📚 <strong>Mental Engagement</strong> - Study/learning hours</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">💡</div>
+                        <h3>Smart Recommendations</h3>
+                        <p>Unlike static advice, our system uses the trained model to find <strong>optimal values</strong> by analyzing patterns from high-mood records. It simulates different habit combinations and suggests the most impactful changes for you.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">☁️</div>
+                        <h3>Cloud Infrastructure</h3>
+                        <p>Your data is securely stored in <strong>MongoDB Atlas</strong>, a cloud database service. This ensures your history is always available and your data is protected.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">MongoDB Atlas</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">REST API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-cta">
+                    <h2>Ready to improve your habits?</h2>
+                    <p>Let our AI analyze your daily patterns and help you achieve better well-being.</p>
+                    <button class="btn btn-primary btn-xl" onclick="showPage('analyze')">
+                        Start Your Analysis
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">🧠</span>
+                <span>HabitAI</span>
+            </div>
+            <p>© 2026 HabitAI - Smart Habit Improvement System</p>
+            <div class="footer-tech">
+                <span>Flask</span>
+                <span>•</span>
+                <span>MongoDB Atlas</span>
+                <span>•</span>
+                <span>Scikit-learn</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // Navigation
+        // ============================================
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageName + '-page').classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageName) link.classList.add('active');
+            });
+
+            document.querySelector('.nav-menu').classList.remove('active');
+
+            if (pageName === 'insights') loadInsights();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        }
+
+        // ============================================
+        // Stored Prediction
+        // ============================================
+        let currentPrediction = null;
+
+        // ============================================
+        // Form Submission
+        // ============================================
+        document.getElementById('habitForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultsContent').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+
+            const formData = new FormData(this);
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                document.getElementById('loadingState').classList.add('hidden');
+
+                if (data.success) {
+                    displayResults(data);
+                } else {
+                    alert('Error: ' + data.error);
+                    document.getElementById('emptyState').classList.remove('hidden');
+                }
+            } catch (error) {
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('emptyState').classList.remove('hidden');
+                alert('An error occurred. Please try again.');
+            }
+        });
+
+        // ============================================
+        // Display Results
+        // ============================================
+        function displayResults(data) {
+            const score = data.prediction;
+            
+            document.getElementById('moodScore').textContent = score.toFixed(1);
+            document.getElementById('moodEmoji').textContent = getMoodEmoji(score);
+            document.getElementById('moodText').textContent = getMoodText(score);
+            
+            const hue = (score / 10) * 120;
+            document.getElementById('moodCircle').style.background = 
+                `conic-gradient(hsl(${hue}, 70%, 50%) ${score * 10}%, rgba(255,255,255,0.1) 0)`;
+
+            document.getElementById('sumSleep').textContent = data.input.sleep_hours + 'h';
+            document.getElementById('sumSteps').textContent = data.input.steps.toLocaleString();
+            document.getElementById('sumWater').textContent = data.input.water_intake + 'ml';
+            document.getElementById('sumStudy').textContent = data.input.study_hours + 'h';
+
+            document.getElementById('potentialScore').textContent = data.potential_mood.toFixed(1);
+            const improvement = data.mood_improvement;
+            const changeEl = document.getElementById('scoreChange');
+            if (improvement > 0) {
+                changeEl.textContent = `(+${improvement.toFixed(1)})`;
+                changeEl.className = 'score-change positive';
+            } else if (improvement < 0) {
+                changeEl.textContent = `(${improvement.toFixed(1)})`;
+                changeEl.className = 'score-change negative';
+            } else {
+                changeEl.textContent = '(Optimal!)';
+                changeEl.className = 'score-change neutral';
+            }
+
+            displayRecommendations(data.recommendations);
+
+            if (data.optimal_habits) {
+                document.getElementById('optSleep').textContent = data.optimal_habits.sleep_hours.toFixed(1) + 'h';
+                document.getElementById('optSteps').textContent = (data.optimal_habits.steps / 1000).toFixed(0) + 'K';
+                document.getElementById('optWater').textContent = (data.optimal_habits.water_intake / 1000).toFixed(1) + 'L';
+                document.getElementById('optStudy').textContent = data.optimal_habits.study_hours.toFixed(1) + 'h';
+            }
+
+            currentPrediction = {
+                sleep_hours: data.input.sleep_hours,
+                steps: data.input.steps,
+                water_intake: data.input.water_intake,
+                study_hours: data.input.study_hours,
+                predicted_mood: data.prediction
+            };
+
+            document.getElementById('resultsContent').classList.remove('hidden');
+            document.getElementById('saveBtn').disabled = false;
+            document.getElementById('saveStatus').classList.add('hidden');
+        }
+
+        function displayRecommendations(recommendations) {
+            const container = document.getElementById('recommendationsList');
+            let html = '';
+
+            recommendations.forEach(rec => {
+                const statusClass = rec.status === 'good' ? 'rec-good' : 
+                                   rec.status === 'low' ? 'rec-low' : 'rec-high';
+                
+                html += `
+                    <div class="rec-card ${statusClass}">
+                        <div class="rec-icon">${rec.icon}</div>
+                        <div class="rec-content">
+                            <div class="rec-header">
+                                <strong>${rec.category}</strong>
+                                ${rec.priority === 'high' ? '<span class="priority-tag">Priority</span>' : ''}
+                            </div>
+                            <div class="rec-values">
+                                <span class="rec-current">Current: ${rec.current}</span>
+                                <span class="rec-arrow">→</span>
+                                <span class="rec-target">Target: ${rec.suggested}</span>
+                            </div>
+                            <p class="rec-message">${rec.message}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function getMoodEmoji(score) {
+            if (score >= 9) return '🤩';
+            if (score >= 8) return '😄';
+            if (score >= 7) return '😊';
+            if (score >= 6) return '🙂';
+            if (score >= 5) return '😐';
+            if (score >= 4) return '😕';
+            if (score >= 3) return '😟';
+            return '😢';
+        }
+
+        function getMoodText(score) {
+            if (score >= 9) return 'Excellent!';
+            if (score >= 8) return 'Great!';
+            if (score >= 7) return 'Good';
+            if (score >= 6) return 'Decent';
+            if (score >= 5) return 'Average';
+            if (score >= 4) return 'Below Average';
+            if (score >= 3) return 'Low';
+            return 'Very Low';
+        }
+
+        // ============================================
+        // Save Result
+        // ============================================
+        async function saveResult() {
+            if (!currentPrediction) return;
+
+            const saveBtn = document.getElementById('saveBtn');
+            const saveStatus = document.getElementById('saveStatus');
+            
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span class="btn-icon">⏳</span> Saving...';
+
+            try {
+                const response = await fetch('/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(currentPrediction)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    saveStatus.textContent = '✅ Saved successfully!';
+                    saveStatus.className = 'save-status success';
+                    saveBtn.innerHTML = '<span class="btn-icon">✅</span> Saved!';
+                } else {
+                    saveStatus.textContent = '❌ ' + data.error;
+                    saveStatus.className = 'save-status error';
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<span class="btn-icon">💾</span> Save to Database';
+                }
+                saveStatus.classList.remove('hidden');
+            } catch (error) {
+                saveStatus.textContent = '❌ Failed to save';
+                saveStatus.className = 'save-status error';
+                saveStatus.classList.remove('hidden');
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = '<span class="btn-icon">💾</span> Save to Database';
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('habitForm').reset();
+            document.getElementById('resultsContent').classList.add('hidden');
+            document.getElementById('emptyState').classList.remove('hidden');
+            currentPrediction = null;
+        }
+
+        // ============================================
+        // Load Data Insights
+        // ============================================
+        let insightsCharts = {};
+
+        async function loadInsights() {
+            const loading = document.getElementById('insightsLoading');
+            const content = document.getElementById('insightsContent');
+
+            loading.classList.remove('hidden');
+            content.classList.add('hidden');
+
+            try {
+                const response = await fetch('/api/insights');
+                const data = await response.json();
+
+                loading.classList.add('hidden');
+
+                if (data.success) {
+                    // Update stats
+                    document.getElementById('totalRecords').textContent = data.stats.total_records;
+                    document.getElementById('avgMood').textContent = data.stats.avg_mood.toFixed(1);
+                    document.getElementById('avgSleep').textContent = data.stats.avg_sleep.toFixed(1) + 'h';
+                    document.getElementById('avgSteps').textContent = Math.round(data.stats.avg_steps).toLocaleString();
+
+                    // Render charts
+                    renderFeatureImportanceChart(data.feature_importance);
+                    renderMoodDistributionChart(data.mood_distribution);
+                    renderCorrelationCharts(data.correlations);
+
+                    content.classList.remove('hidden');
+                } else {
+                    alert('Failed to load insights');
+                }
+            } catch (error) {
+                loading.classList.add('hidden');
+                alert('Error loading insights: ' + error.message);
+            }
+        }
+
+        function renderFeatureImportanceChart(importance) {
+            const ctx = document.getElementById('featureImportanceChart').getContext('2d');
+            
+            if (insightsCharts.featureImportance) {
+                insightsCharts.featureImportance.destroy();
+            }
+
+            const labels = ['Sleep Hours', 'Steps', 'Water Intake', 'Study Hours'];
+            const data = [
+                importance.sleep_hours || 0,
+                importance.steps || 0,
+                importance.water_intake || 0,
+                importance.study_hours || 0
+            ];
+
+            insightsCharts.featureImportance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data.map(d => (d * 100).toFixed(1)),
+                        backgroundColor: [
+                            'rgba(147, 112, 219, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(251, 191, 36, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(147, 112, 219, 1)',
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(34, 197, 94, 1)',
+                            'rgba(251, 191, 36, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#e0e0e0', padding: 15 }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Feature Impact on Mood (%)',
+                            color: '#fff',
+                            font: { size: 14 }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderMoodDistributionChart(distribution) {
+            const ctx = document.getElementById('moodDistributionChart').getContext('2d');
+            
+            if (insightsCharts.moodDistribution) {
+                insightsCharts.moodDistribution.destroy();
+            }
+
+            insightsCharts.moodDistribution = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: distribution.labels,
+                    datasets: [{
+                        label: 'Records',
+                        data: distribution.values,
+                        backgroundColor: distribution.labels.map((_, i) => {
+                            const hue = (i / distribution.labels.length) * 120;
+                            return `hsla(${hue}, 70%, 50%, 0.7)`;
+                        }),
+                        borderColor: distribution.labels.map((_, i) => {
+                            const hue = (i / distribution.labels.length) * 120;
+                            return `hsla(${hue}, 70%, 50%, 1)`;
+                        }),
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Mood Score Distribution',
+                            color: '#fff',
+                            font: { size: 14 }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#aaa' },
+                            title: { display: true, text: 'Count', color: '#aaa' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#aaa' },
+                            title: { display: true, text: 'Mood Score Range', color: '#aaa' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderCorrelationCharts(correlations) {
+            // Sleep vs Mood
+            const sleepCtx = document.getElementById('sleepMoodChart').getContext('2d');
+            if (insightsCharts.sleepMood) insightsCharts.sleepMood.destroy();
+            
+            insightsCharts.sleepMood = new Chart(sleepCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Sleep vs Mood',
+                        data: correlations.sleep_mood,
+                        backgroundColor: 'rgba(147, 112, 219, 0.5)',
+                        borderColor: 'rgba(147, 112, 219, 1)',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Sleep Hours vs Mood Score',
+                            color: '#fff',
+                            font: { size: 14 }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#aaa' },
+                            title: { display: true, text: 'Sleep Hours', color: '#aaa' }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#aaa' },
+                            title: { display: true, text: 'Mood Score', color: '#aaa' }
+                        }
+                    }
+                }
+            });
+
+            // Steps vs Mood
+            const stepsCtx = document.getElementById('stepsMoodChart').getContext('2d');
+            if (insightsCharts.stepsMood) insightsCharts.stepsMood.destroy();
+            
+            insightsCharts.stepsMood = new Chart(stepsCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Steps vs Mood',
+                        data: correlations.steps_mood,
+                        backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Steps vs Mood Score',
+                            color: '#fff',
+                            font: { size: 14 }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#aaa' },
+                            title: { display: true, text: 'Steps', color: '#aaa' }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#aaa' },
+                            title: { display: true, text: 'Mood Score', color: '#aaa' }
+                        }
+                    }
+                }
+            });
+
+            // Correlation Summary
+            const corrCtx = document.getElementById('correlationChart').getContext('2d');
+            if (insightsCharts.correlation) insightsCharts.correlation.destroy();
+            
+            insightsCharts.correlation = new Chart(corrCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Sleep', 'Steps', 'Water', 'Study'],
+                    datasets: [{
+                        label: 'Correlation with Mood',
+                        data: [
+                            correlations.correlation_values.sleep || 0,
+                            correlations.correlation_values.steps || 0,
+                            correlations.correlation_values.water || 0,
+                            correlations.correlation_values.study || 0
+                        ],
+                        backgroundColor: [
+                            'rgba(147, 112, 219, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(34, 197, 94, 0.7)',
+                            'rgba(251, 191, 36, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(147, 112, 219, 1)',
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(34, 197, 94, 1)',
+                            'rgba(251, 191, 36, 1)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Feature Correlation with Mood',
+                            color: '#fff',
+                            font: { size: 14 }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#aaa' },
+                            min: -1,
+                            max: 1,
+                            title: { display: true, text: 'Correlation', color: '#aaa' }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: '#aaa' }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
